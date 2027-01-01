@@ -30,6 +30,7 @@ button,select,input:not([type=checkbox]){min-height:38px}
 .rail-head{padding:16px 16px 12px;border-bottom:1px solid var(--line)}
 .brand-lockup{line-height:0}
 .brand-lockup .brand-text{width:100%;height:auto;display:block}
+.rail-head .brand-lockup{width:88%}
 .rail-body{flex:1;overflow-y:auto;padding:14px 12px;min-height:0}
 .rail-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:2px 4px 10px}
 .scene-item{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-bottom:8px}
@@ -192,7 +193,7 @@ input[type=color]{width:56px;height:42px;border:1px solid var(--line);border-rad
 .check-list .mark{position:absolute;left:0;top:7px;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--green);color:#06280f}
 .check-list .mark.warn{background:var(--amber);color:#1a1405}
 .qr-card{background:#0f1218;border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:18px;text-align:center;margin:14px 0}
-.qr-card .brand-lockup{width:min(300px,94%);margin:0 auto 14px}
+.qr-card .brand-lockup{width:min(265px,86%);margin:0 auto 14px}
 .qr-card canvas{width:min(264px,100%);height:auto;display:block;margin:0 auto;image-rendering:pixelated;border-radius:12px}
 .qr-card .qr-title{font-weight:800;font-size:16px;margin:0 0 4px;overflow-wrap:anywhere}
 .qr-card .qr-cap{color:var(--muted);font-size:13px;line-height:1.45;margin:10px 0 0}
@@ -239,7 +240,7 @@ input[type=color]{width:56px;height:42px;border:1px solid var(--line);border-rad
 .viewer-start{position:absolute;inset:0;z-index:10;display:none;place-items:center;padding:22px;background:rgba(10,12,16,.72);backdrop-filter:blur(4px)}
 .viewer-start.show{display:grid}
 .viewer-card{max-width:430px;width:100%;text-align:center;background:rgba(21,24,31,.94);border:1px solid var(--line);border-radius:20px;padding:28px 24px}
-.viewer-card .brand-lockup{max-width:340px;margin:0 auto 16px}
+.viewer-card .brand-lockup{max-width:300px;margin:0 auto 16px}
 .viewer-card h2{margin:8px 0 8px;font-size:24px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
 .viewer-card p{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0 0 18px}
 .viewer-card .big-btn{width:100%;background:var(--amber);color:#1a1405;border:none;border-radius:14px;padding:16px;font-weight:800;font-size:16.5px}
@@ -264,7 +265,7 @@ body.viewer #viewerExit.show{display:block}
   .app{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
   .rail{flex:none;border-right:none;border-bottom:1px solid var(--line)}
   .rail-head{padding:10px 14px 6px;border-bottom:none;display:flex;align-items:center;gap:12px}
-  .rail-head .brand-lockup{width:min(215px,62vw)}
+  .rail-head .brand-lockup{width:min(190px,55vw)}
   .rail-body{overflow:visible;padding:4px 10px 8px}
   .rail-label{display:none}
   .rail-empty{padding:0 4px 6px}
@@ -2666,7 +2667,7 @@ $("downloadQrBtn").addEventListener("click",function(){
     x.fillStyle="#15181f";
     if(x.roundRect){x.beginPath();x.roundRect(240,44,720,196,28);x.fill();}
     else x.fillRect(240,44,720,196);
-    if(brandText)x.drawImage(brandText,280,57,640,170);
+    if(brandText)x.drawImage(brandText,317,67,565,150);
     x.fillStyle="#141922";x.textAlign="center";x.font="800 64px Archivo,Arial";
     var yy=292;
     lines.forEach(function(l){x.fillText(l,600,yy);yy+=76;});
