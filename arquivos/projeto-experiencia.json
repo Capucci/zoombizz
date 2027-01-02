@@ -1,0 +1,144 @@
+{
+  "v": 4,
+  "t": "Minha experiência RA",
+  "m": "",
+  "s": [
+    {
+      "n": "Cena 01",
+      "tg": [
+        0.67,
+        99,
+        "https://www.zoombizzarstudio.com/arquivos/target-spliz.png.b64",
+        0
+      ],
+      "e": [
+        [
+          "modelo",
+          "MascoteDancaSalsa",
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          "none",
+          "",
+          1,
+          0,
+          0.42,
+          "#00b140",
+          "https://www.zoombizzarstudio.com/arquivos/MascoteDancaSalsa.glb.b64"
+        ],
+        [
+          "imagem",
+          "botao-url",
+          -1.2,
+          0.02,
+          2.1,
+          0,
+          0.45,
+          1,
+          -90,
+          0,
+          "url",
+          "https://www.canalspliz.com.br",
+          1,
+          0,
+          0.42,
+          "#00b140",
+          "https://www.zoombizzarstudio.com/arquivos/botao-url.png.b64"
+        ],
+        [
+          "imagem",
+          "botao-volta",
+          1.2,
+          0.02,
+          2.05,
+          0,
+          0.5,
+          1,
+          -90,
+          0,
+          "scene",
+          1,
+          1,
+          0,
+          0.42,
+          "#00b140",
+          "https://www.zoombizzarstudio.com/arquivos/botao-volta.png.b64"
+        ],
+        [
+          "audio",
+          "MusicaTeste",
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          "none",
+          "",
+          1,
+          0,
+          0.42,
+          "#00b140",
+          "https://www.zoombizzarstudio.com/arquivos/MusicaTeste.mp3.b64"
+        ]
+      ]
+    },
+    {
+      "n": "Cena 02",
+      "tg": [
+        0.67,
+        99,
+        "https://www.zoombizzarstudio.com/arquivos/target-spliz.png.b64",
+        0
+      ],
+      "e": [
+        [
+          "imagem",
+          "botao-url",
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          "none",
+          "",
+          1,
+          0,
+          0.42,
+          "#00b140",
+          "https://www.zoombizzarstudio.com/arquivos/botao-url.png.b64"
+        ],
+        [
+          "imagem",
+          "botao-volta",
+          1.3,
+          0.1,
+          2.15,
+          0,
+          0.4,
+          1,
+          -89,
+          0,
+          "scene",
+          0,
+          1,
+          0,
+          0.42,
+          "#00b140",
+          "https://www.zoombizzarstudio.com/arquivos/botao-volta.png.b64"
+        ]
+      ]
+    }
+  ],
+  "nomeCurto": "experiencia"
+}
