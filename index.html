@@ -204,6 +204,9 @@ input[type=color]{width:56px;height:42px;border:1px solid var(--line);border-rad
 .publish-msg.warn{color:var(--amber)}
 .publish-msg.bad{color:var(--magenta)}
 .link-box{font-family:"IBM Plex Mono",monospace;font-size:11px;word-break:break-all;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--cyan);margin:10px 0;max-height:96px;overflow-y:auto}
+.mono{font-family:"IBM Plex Mono",monospace;color:var(--cyan);overflow-wrap:anywhere}
+.short-preview{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:13px;line-height:1.65;color:var(--muted)}
+.short-preview b{color:var(--ink)}
 .target-dl{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel2);margin-bottom:8px}
 .target-dl img{width:64px;height:64px;object-fit:contain;background:#0f1218;border-radius:8px;flex:none}
 .target-dl .td-main{flex:1;min-width:0}
@@ -384,8 +387,9 @@ body.viewer #viewerExit.show{display:block}
         <div class="viewer-card">
           <div class="brand-lockup"><img class="brand-text" src="data:image/png;base64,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" alt="ZOOMBIZZ — AR Studio" width="1100" height="313"></div>
           <h2 id="viewerTitle">Minha experiência RA</h2>
-          <p>Toque no botão, permita o uso da câmera e aponte o celular para a <b>arte impressa</b> (cartaz, embalagem, cartão). A cena aparece sobre ela — sem instalar aplicativo, no Android e no iPhone.</p>
+          <p id="viewerText">Toque no botão, permita o uso da câmera e aponte o celular para a <b>arte impressa</b> (cartaz, embalagem, cartão). A cena aparece sobre ela — sem instalar aplicativo, no Android e no iPhone.</p>
           <button class="big-btn" id="viewerStartBtn">Abrir a câmera e escanear a arte</button>
+          <button class="big-btn" id="viewerRetryBtn" hidden>Tentar de novo</button>
           <p class="viewer-err" id="viewerErr"></p>
         </div>
       </div>
@@ -444,7 +448,7 @@ body.viewer #viewerExit.show{display:block}
               <input type="url" id="targetUrlInput" placeholder="ou cole o endereço da imagem do target — ex.: arquivos/cartaz.png ou arquivos/cartaz.png.b64" autocomplete="off" spellcheck="false" aria-label="Endereço da imagem do target hospedada">
               <button class="btn" id="targetUrlBtn">Usar endereço</button>
             </div>
-            <p class="note">Com o endereço da imagem hospedada no repositório do site, a arte também viaja no link do QR Code. Endereço terminado em <b>.b64</b> também vale: a plataforma decodifica o base64 e usa a imagem original.</p>
+            <p class="note">Com o endereço da imagem hospedada no repositório do site, a arte também viaja no arquivo do projeto publicado. Endereço terminado em <b>.b64</b> também vale: a plataforma decodifica o base64 e usa a imagem original.</p>
           </div>
           <div id="targetCurrent" hidden>
             <div class="target-card">
@@ -515,7 +519,7 @@ body.viewer #viewerExit.show{display:block}
             <input type="url" id="modelUrlInput" placeholder="ou cole o endereço do .glb hospedado — ex.: arquivos/mascote.glb ou arquivos/mascote.glb.b64" autocomplete="off" spellcheck="false" aria-label="Endereço do modelo 3D hospedado">
             <button class="btn" id="modelUrlBtn">Usar endereço</button>
           </div>
-          <p class="note">Arquivo local vale para <b>testar no PC</b>. Para o mascote aparecer no <b>celular do cliente</b>, hospede o .glb no repositório do site e cole o endereço aqui — ele viaja no link do QR Code. Endereço <b>.glb.b64</b> também vale: o base64 é decodificado ao carregar.</p>
+          <p class="note">Arquivo local vale para <b>testar no PC</b>. Para o mascote aparecer no <b>celular do cliente</b>, hospede o .glb no repositório do site e cole o endereço aqui — ele viaja no arquivo do projeto publicado. Endereço <b>.glb.b64</b> também vale: o base64 é decodificado ao carregar.</p>
           <div class="el-list" id="list-modelo"></div>
           <div id="editor-modelo"></div>
         </div>
@@ -637,14 +641,14 @@ body.viewer #viewerExit.show{display:block}
           <ol class="steps">
             <li>Confira as cenas e os targets na lista abaixo. Ao carregar cada arte, a plataforma já compila o <b>arquivo de reconhecimento (.mind)</b> de todas elas.</li>
             <li>Hospede os arquivos no <b>repositório do site</b> — o .mind, o .glb, o vídeo, o áudio e as imagens — e cole os endereços: o do .mind logo abaixo, os dos elementos nas abas de cada um. Endereço terminado em <b>.b64</b> também vale em todos os campos — a plataforma decodifica o base64 ao carregar. É assim que tudo carrega no celular do cliente.</li>
-            <li>Gere o <b>QR Code</b> e baixe a <b>folha do cliente</b>: QR Code + imagem de cada arte, prontos para imprimir e enviar.</li>
+            <li>Em <b>QR Code e link de acesso</b>, baixe o <b>arquivo do projeto publicado</b>, suba ele na pasta <b>arquivos/</b> do repositório e gere o <b>QR Code de link curto</b> — poucos quadradinhos, fácil de a câmera ler na tela e impresso. Baixe também a <b>folha do cliente</b>: QR Code + imagem de cada arte.</li>
             <li>O cliente aponta a <b>câmera nativa do Android ou iPhone</b> para o QR Code: a experiência abre no navegador, sem instalar aplicativo. Dentro dela, ele aponta para a <b>arte impressa</b> e a cena aparece sobre ela — cada arte mostra a sua cena. Perdeu a arte de vista, tudo pausa.</li>
           </ol>
           <ul class="check-list" id="publishChecklist"></ul>
         </div>
         <div class="group">
           <h2>Reconhecimento da arte (.mind)</h2>
-          <p class="note" style="margin:0 0 12px">O arquivo <b>.mind</b> guarda o reconhecimento de <b>todas as artes</b> do projeto (uma por cena). Baixe, suba no repositório do site — por exemplo em <b>arquivos/targets.mind</b> ou <b>arquivos/targets.mind.b64</b> — e cole o endereço aqui: ele viaja no link do QR Code e o celular do cliente reconhece a arte impressa.</p>
+          <p class="note" style="margin:0 0 12px">O arquivo <b>.mind</b> guarda o reconhecimento de <b>todas as artes</b> do projeto (uma por cena). Baixe, suba no repositório do site — por exemplo em <b>arquivos/targets.mind</b> ou <b>arquivos/targets.mind.b64</b> — e cole o endereço aqui: ele viaja no arquivo do projeto publicado e o celular do cliente reconhece a arte impressa.</p>
           <div class="mind-progress" id="mindProgressPublish" hidden><div class="fill" id="mindProgressPublishFill"></div></div>
           <p class="note" id="mindStatusPublish" role="status" style="margin:0 0 12px"></p>
           <div class="btn-row">
@@ -674,7 +678,7 @@ body.viewer #viewerExit.show{display:block}
             <input type="url" id="splashUrlInput" placeholder="ou cole o endereço da imagem hospedada — ex.: arquivos/cliente/apresentacao.jpg ou arquivos/cliente/apresentacao.jpg.b64" autocomplete="off" spellcheck="false" aria-label="Endereço da imagem de apresentação hospedada">
             <button class="btn" id="splashUrlBtn">Usar endereço</button>
           </div>
-          <p class="note">Com o endereço hospedado, a imagem viaja no link do QR Code e aparece no celular do cliente — inclusive endereço terminado em <b>.b64</b>: a plataforma decodifica o base64 e usa a imagem original.</p>
+          <p class="note">Com o endereço hospedado, a imagem viaja no arquivo do projeto publicado e aparece no celular do cliente — inclusive endereço terminado em <b>.b64</b>: a plataforma decodifica o base64 e usa a imagem original.</p>
           <div class="btn-row" style="margin-top:12px">
             <button class="btn" id="splashPreviewBtn">Pré-visualizar a tela</button>
             <button class="btn" id="splashRemoveBtn" disabled>Voltar à logo ZOOMBIZZ</button>
@@ -683,10 +687,34 @@ body.viewer #viewerExit.show{display:block}
         <div class="group">
           <h2>QR Code e link de acesso</h2>
           <div class="field"><label for="projectTitle">Nome da experiência</label><input type="text" id="projectTitle" placeholder="Ex.: Cartaz interativo — Segredos do Porão"></div>
+          <div class="field"><label>Tipo de link do QR Code</label>
+            <div class="seg" role="group" aria-label="Tipo de link do QR Code">
+              <button type="button" id="linkModeShort" aria-pressed="true">Link curto — recomendado</button>
+              <button type="button" id="linkModeLong" aria-pressed="false">Link completo (teste)</button>
+            </div>
+          </div>
+          <div id="slugBox">
+            <div class="field"><label for="projectSlug">Nome curto do projeto</label>
+              <input type="text" id="projectSlug" maxlength="40" placeholder="Ex.: spliz, cliente-loja, cartaz-porao" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="short-preview" id="shortPreview">
+              O QR Code guarda <b>só este endereço curto</b> — poucos quadradinhos, fácil de ler na tela do PC e impresso:<br>
+              <span class="mono" id="shortLinkPreview">https://www.zoombizzarstudio.com/#p=experiencia</span><br>
+              As cenas e os endereços dos arquivos ficam num arquivo hospedado no site:<br>
+              <span class="mono" id="projectFilePreview">arquivos/projeto-experiencia.json</span>
+            </div>
+            <ol class="steps">
+              <li>Toque em <b>Baixar o arquivo do projeto</b> — baixa <b class="mono" id="projectFileNameStep">projeto-experiencia.json</b>.</li>
+              <li>Suba esse arquivo no <b>repositório do site</b>, dentro da pasta <b>arquivos/</b>, <b>sem trocar o nome</b>.</li>
+              <li>Gere o <b>QR Code</b> e toque em <b>Conferir arquivo no site</b>: ele confirma que o arquivo já está no ar antes de você imprimir ou entregar.</li>
+              <li>Editou o projeto depois? Baixe o arquivo de novo e <b>substitua no repositório</b> — o QR Code continua o mesmo, <b>sem precisar reimprimir</b>.</li>
+            </ol>
+            <div class="btn-row"><button class="btn" id="downloadProjectFileBtn" style="padding:12px">Baixar o arquivo do projeto (.json)</button></div>
+          </div>
+          <p class="note" id="longLinkNote" hidden style="margin:0 0 12px">O <b>link completo</b> embute todas as cenas e endereços no próprio QR Code: funciona sem hospedar o arquivo do projeto, mas o código fica <b>denso, com muitos quadradinhos</b>, e a câmera pode não conseguir ler — use só para <b>teste rápido</b>. Para entregar ao cliente, use o <b>link curto</b>. QR Codes antigos de link completo continuam abrindo normalmente.</p>
           <div class="field"><label for="publicUrl">Endereço público da plataforma</label>
             <input type="url" id="publicUrl" value="https://www.zoombizzarstudio.com/" autocomplete="off" spellcheck="false">
           </div>
-          <p class="note">O QR Code aponta para esse endereço com as suas cenas e os endereços dos arquivos hospedados embutidos no link: quem escaneia cai direto no modo visitante, em tela cheia, pronto para escanear a arte impressa.</p>
           <div class="btn-row" style="margin-top:14px"><button class="btn primary" id="generateQrBtn" style="padding:12px">Gerar QR Code</button></div>
           <p class="publish-msg" id="publishMsg" role="status"></p>
           <div class="qr-empty" id="qrEmpty">O QR Code de acesso aparece aqui.<br>Monte as cenas e toque em <b>Gerar QR Code</b>.</div>
@@ -698,6 +726,10 @@ body.viewer #viewerExit.show{display:block}
               <p class="qr-cap">Aponte a câmera do celular para este código.<br>Depois, aponte para a arte impressa e veja a cena em Realidade Aumentada.</p>
             </div>
             <div class="link-box" id="qrLink"></div>
+            <p class="note" id="qrLinkInfo" style="margin:0 0 10px"></p>
+            <div class="btn-row" id="checkFileRow" style="margin-bottom:8px">
+              <button class="btn" id="checkProjectFileBtn">Conferir arquivo no site</button>
+            </div>
             <div class="btn-row">
               <button class="btn" id="downloadQrBtn">Baixar QR Code (PNG)</button>
               <button class="btn" id="copyLinkBtn">Copiar link</button>
@@ -705,7 +737,7 @@ body.viewer #viewerExit.show{display:block}
             <div class="btn-row" style="margin-top:8px">
               <button class="btn primary" id="downloadSheetBtn" style="padding:12px">Baixar folha do cliente (QR + artes)</button>
             </div>
-            <p class="note">A folha junta o <b>QR Code</b> e a <b>imagem de cada target</b> numa página só, para você mandar ao cliente imprimir e testar. O QR Code vale para as cenas <b>no momento da geração</b> — editou depois, gere de novo.</p>
+            <p class="note" id="qrResultNote">A folha junta o <b>QR Code</b> e a <b>imagem de cada target</b> numa página só, para você mandar ao cliente imprimir e testar.</p>
           </div>
         </div>
         <div class="group">
@@ -759,7 +791,7 @@ function safeUrl(u){
   /* Endereço do comando "Ir para uma URL". Aceita com ou sem o
      https:// na frente (www.canalspliz.com.br, instagram.com/…):
      sem isso, o endereço digitado sem esquema era descartado em
-     silêncio ao viajar no link do QR Code e o botão não fazia nada. */
+     silêncio ao viajar no arquivo do projeto publicado e o botão não fazia nada. */
   if(!u||typeof u!=="string")return "";
   u=u.trim();
   if(!u||/\s/.test(u))return "";
@@ -798,7 +830,7 @@ function fileNameFromUrl(u){
    .b64 (ex.: arquivos/MascoteDancaSalsa.glb.b64). Ao carregar, a
    plataforma baixa o texto, decodifica para o arquivo original e usa
    normalmente — vale para .glb, imagem, vídeo, áudio, target e .mind.
-   O endereço .b64 é o que fica guardado e viaja no link do QR Code. */
+   O endereço .b64 é o que fica guardado e viaja no arquivo do projeto publicado. */
 function isB64Url(u){
   return /\.b64($|[?#])/i.test(u||"");
 }
@@ -1723,7 +1755,7 @@ function refreshPanel(){
     var orient=s.target.aspect>1.05?"retangular (paisagem)":s.target.aspect<0.95?"retangular (retrato)":"quadrado";
     $("targetMeta").textContent=s.target.width+" × "+s.target.height+" px · formato "+orient+
       " · proporção "+s.target.aspect.toFixed(2)+":1 — é assim, exato, que ele aparece no centro da tela."+
-      (s.target.url?" Imagem hospedada em "+s.target.url+" — viaja no link do QR Code.":"");
+      (s.target.url?" Imagem hospedada em "+s.target.url+" — viaja no arquivo do projeto publicado.":"");
     var chip=$("targetScoreChip");chip.innerHTML="";
     if(s.target.score){
       var st=document.createElement("span");st.className="stars";st.textContent=starsText(s.target.score.stars);
@@ -1843,7 +1875,7 @@ var FILE_URL_EXAMPLE={modelo:"arquivos/cliente/mascote.glb",imagem:"arquivos/cli
   video:"arquivos/cliente/video.mp4",audio:"arquivos/cliente/fala.mp3"};
 function renderFileSection(wrap,el,kind){
   var sec=elSection(wrap,"Arquivo deste elemento",
-    "Arquivo enviado do PC vale para <b>testar aqui</b>. Para carregar no <b>celular do cliente</b>, hospede o arquivo no repositório do site e cole o endereço abaixo — ele viaja no link do QR Code. Endereço terminado em <b>.b64</b> também vale: a plataforma decodifica o base64 e usa o arquivo original.");
+    "Arquivo enviado do PC vale para <b>testar aqui</b>. Para carregar no <b>celular do cliente</b>, hospede o arquivo no repositório do site e cole o endereço abaixo — ele viaja no arquivo do projeto publicado. Endereço terminado em <b>.b64</b> também vale: a plataforma decodifica o base64 e usa o arquivo original.");
   if(el.fileName&&!el.fileUrl){
     var local=document.createElement("p");local.className="note";local.style.margin="0 0 10px";
     local.innerHTML="Arquivo local atual: <b></b> (só neste PC).";
@@ -3431,12 +3463,10 @@ function reviveScene(raw){
 $("importFile").addEventListener("change",function(e){
   var f=e.target.files[0];e.target.value="";if(!f)return;
   f.text().then(function(txt){
-    var data=JSON.parse(txt);
-    if(data&&Array.isArray(data.scenes)){
+    var loaded=projectFromData(JSON.parse(txt));
+    if(loaded){
       pauseAudios();pauseVideos();
-      project={title:data.title||"Minha experiência RA",mindUrl:safeFileUrl(data.mindUrl||""),
-        splash:normalizeSplash(data.splash),
-        scenes:data.scenes.map(reviveScene)};
+      project=loaded;
       updateSplashEditor();applySplashImage();
       $("projectTitle").value=project.title;
       $("mindUrl").value=project.mindUrl;
@@ -3457,11 +3487,17 @@ $("importFile").addEventListener("change",function(e){
 });
 
 /* ---------------- Publicar: QR Code, link e folha do cliente ---------------- */
-/* As cenas viajam embutidas no próprio link do QR Code (compactadas),
-   junto com os endereços dos arquivos hospedados no repositório: o
-   arquivo de reconhecimento (.mind), a imagem de cada arte e o arquivo
-   de cada elemento (.glb, imagem, vídeo, áudio). Arquivo só local, sem
-   endereço hospedado, aparece como caixa marcada no celular. */
+/* Link curto (padrão): o QR Code guarda só o endereço curto
+   https://www.zoombizzarstudio.com/#p=<nome-curto> — poucos
+   quadradinhos, fácil de ler na tela e impresso. As cenas (compactadas)
+   e os endereços dos arquivos hospedados (.mind, artes, .glb, imagem,
+   vídeo, áudio) ficam num arquivo do projeto hospedado no repositório,
+   arquivos/projeto-<nome-curto>.json, que o celular baixa ao abrir.
+   Editou o projeto? Substitui esse arquivo e o QR continua o mesmo.
+   Link completo (teste): as cenas vão embutidas no próprio link, como
+   antes — QR denso. Links antigos nesse formato continuam abrindo.
+   Arquivo só local, sem endereço hospedado, aparece como caixa marcada
+   no celular nos dois modos. */
 function round2(v){return Math.round(v*100)/100;}
 function compactProject(){
   var defaults=baseScene("");
@@ -3606,6 +3642,55 @@ function buildViewerLink(base){
   var clean=base.trim().split("#")[0];
   return clean+"#visualizar&p="+encodePayload(compactProject());
 }
+/* aceita o arquivo do projeto publicado (compacto), o projeto salvo
+   pelo editor (completo) ou um embrulho {project:...} */
+function projectFromData(data){
+  if(!data||typeof data!=="object")return null;
+  if(data.project&&typeof data.project==="object")data=data.project;
+  if(Array.isArray(data.s))return expandProject(data);
+  if(Array.isArray(data.scenes)&&data.scenes.length){
+    return {title:data.title||"Minha experiência RA",mindUrl:safeFileUrl(data.mindUrl||""),
+      splash:normalizeSplash(data.splash),scenes:data.scenes.map(reviveScene)};
+  }
+  return null;
+}
+/* ---- link curto: nome curto, arquivo hospedado e endereço do QR ---- */
+function slugifyProjectName(name){
+  var slug=String(name||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  if(slug.length>24){
+    var cut=slug.slice(0,24),hy=cut.lastIndexOf("-");
+    slug=(hy>7?cut.slice(0,hy):cut).replace(/-+$/g,"");
+  }
+  if(!slug||slug==="minha-experiencia-ra")slug="experiencia";
+  return slug;
+}
+function sanitizeSlug(raw){
+  return String(raw||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/-+/g,"-")
+    .replace(/^-+|-+$/g,"").slice(0,40).replace(/-+$/g,"");
+}
+var slugTouched=false;
+function currentSlug(){
+  if(slugTouched){
+    var typed=sanitizeSlug($("projectSlug").value);
+    if(typed)return typed;
+  }
+  return slugifyProjectName($("projectTitle").value||project.title);
+}
+function projectFileName(slug){return "projeto-"+slug+".json";}
+function projectFilePath(slug){return "arquivos/"+projectFileName(slug);}
+function buildShortViewerLink(base,slug){
+  return base.trim().split("#")[0]+"#p="+slug;
+}
+function updateShortLinkPreview(){
+  var slug=currentSlug();
+  if(!slugTouched)$("projectSlug").value=slug;
+  var base=($("publicUrl").value||"https://www.zoombizzarstudio.com/").trim().split("#")[0];
+  $("shortLinkPreview").textContent=base+"#p="+slug;
+  $("projectFilePreview").textContent=projectFilePath(slug);
+  $("projectFileNameStep").textContent=projectFileName(slug);
+}
 function drawQr(canvas,text,ecc){
   if(typeof qrcode!=="function")return false;
   try{
@@ -3623,6 +3708,7 @@ function drawQr(canvas,text,ecc){
   }catch(e){return false;}
 }
 var generatedLink="";
+var linkMode="short"; /* "short" = #p=<nome> + arquivo hospedado; "long" = cenas embutidas */
 function publishMsg(text,kind){
   var m=$("publishMsg");m.textContent=text;m.className="publish-msg"+(kind?" "+kind:"");
 }
@@ -3654,7 +3740,7 @@ function renderPublish(){
   var allTargetUrls=scenesWithTarget.length>0&&scenesWithTarget.every(function(sc){return !!sc.target.url;});
   if(scenesWithTarget.length){
     if(safeFileUrl(project.mindUrl||"")){
-      item(true,"<b>Reconhecimento da arte hospedado</b> — o arquivo .mind viaja no link do QR Code e o celular do cliente reconhece a arte impressa, cena por cena.");
+      item(true,"<b>Reconhecimento da arte hospedado</b> — o arquivo .mind viaja no arquivo do projeto publicado e o celular do cliente reconhece a arte impressa, cena por cena.");
     }else if(allTargetUrls){
       item(true,"<b>Artes hospedadas</b> — sem o .mind hospedado, o celular do cliente compila o reconhecimento a partir das imagens das artes ao abrir (demora alguns segundos). Hospedar o .mind deixa a abertura imediata.");
     }else if(mindState.status==="compiling"){
@@ -3674,7 +3760,7 @@ function renderPublish(){
     });
   });
   if(hostedEls){
-    item(true,"<b>"+hostedEls+(hostedEls===1?" elemento hospedado":" elementos hospedados")+"</b> (modelo 3D, imagem, vídeo, áudio com endereço no repositório) — carrega no celular do cliente pelo link do QR Code.");
+    item(true,"<b>"+hostedEls+(hostedEls===1?" elemento hospedado":" elementos hospedados")+"</b> (modelo 3D, imagem, vídeo, áudio com endereço no repositório) — carrega no celular do cliente pelo arquivo do projeto publicado.");
   }
   if(localEls){
     item(false,"<b>"+localEls+(localEls===1?" elemento só local":" elementos só locais")+"</b> — arquivo enviado do PC, sem endereço hospedado: no celular do cliente aparece a caixa marcada no lugar dele. Hospede no repositório e cole o endereço na aba do elemento.");
@@ -3686,18 +3772,24 @@ function renderPublish(){
     });
   });
   if(cmdEls){
-    item(true,"<b>"+cmdEls+(cmdEls===1?" elemento vira botão":" elementos viram botões")+" no espaço 3D</b> (imagem, vídeo ou modelo 3D com comando ao tocar) — o comando viaja no link do QR Code e funciona na experiência do visitante.");
+    item(true,"<b>"+cmdEls+(cmdEls===1?" elemento vira botão":" elementos viram botões")+" no espaço 3D</b> (imagem, vídeo ou modelo 3D com comando ao tocar) — o comando viaja no arquivo do projeto publicado e funciona na experiência do visitante.");
   }
   /* tela de apresentação do visitante */
   var splash=normalizeSplash(project.splash);
   if(splash.url){
-    item(true,"<b>Tela de apresentação personalizada hospedada</b> — enquanto a câmera abre, o visitante vê a imagem da empresa em tela cheia, com o círculo de progresso por cima. O endereço viaja no link do QR Code.");
+    item(true,"<b>Tela de apresentação personalizada hospedada</b> — enquanto a câmera abre, o visitante vê a imagem da empresa em tela cheia, com o círculo de progresso por cima. O endereço viaja no arquivo do projeto publicado.");
   }else if(splash.dataUrl){
-    item(false,"<b>Tela de apresentação só local</b> — a imagem enviada do PC aparece no teste aqui, mas não viaja no QR Code: no celular do cliente aparece a logo ZOOMBIZZ. Hospede a imagem e cole o endereço em “Tela de apresentação do visitante”, abaixo.");
+    item(false,"<b>Tela de apresentação só local</b> — a imagem enviada do PC aparece no teste aqui, mas não viaja no arquivo do projeto publicado: no celular do cliente aparece a logo ZOOMBIZZ. Hospede a imagem e cole o endereço em “Tela de apresentação do visitante”, abaixo.");
   }else{
     item(true,"<b>Tela de apresentação padrão</b> — sem imagem escolhida, o visitante vê a logo ZOOMBIZZ com “Aguarde” e o círculo de progresso enquanto a câmera abre. Para usar a imagem da empresa, escolha em “Tela de apresentação do visitante”, abaixo.");
   }
+  if(linkMode==="short"){
+    item(true,"<b>QR Code de link curto</b> — o código guarda só <b>#p="+escapeHtml(currentSlug())+"</b>; as cenas ficam em <b>"+escapeHtml(projectFilePath(currentSlug()))+"</b> hospedado no site. Poucos quadradinhos: a câmera lê fácil na tela e impresso.");
+  }else{
+    item(false,"<b>QR Code de link completo (teste)</b> — as cenas vão embutidas no código, que fica denso e pode não ser lido pela câmera. Para entregar ao cliente, volte ao <b>link curto</b>.");
+  }
   updateSplashEditor(true);
+  updateShortLinkPreview();
   /* targets para baixar */
   var box=$("publishTargets");box.innerHTML="";
   var withTarget=project.scenes.filter(function(sc){return sc.target&&(sc.target.dataUrl||sc.target.url);});
@@ -3731,36 +3823,27 @@ function escapeHtml(t){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
   });
 }
-function generateQr(){
-  var base=$("publicUrl").value.trim();
+function syncPublishFields(){
   project.title=$("projectTitle").value.trim()||"Minha experiência RA";
   project.mindUrl=safeFileUrl($("mindUrl").value);
-  if(!project.scenes.length){
-    publishMsg("Crie pelo menos uma cena antes de publicar: monte o target e os elementos, depois gere o QR Code.","warn");
-    return;
-  }
+}
+function validatePublicBase(){
+  var base=$("publicUrl").value.trim();
   if(!base){
     publishMsg("Falta o endereço público da plataforma (ex.: https://www.zoombizzarstudio.com/). É para ele que o QR Code aponta quando o cliente escaneia com a câmera do celular.","warn");
-    $("publicUrl").focus();return;
+    $("publicUrl").focus();return "";
   }
   var url;
   try{url=new URL(base);}catch(e){
-    publishMsg("Esse endereço não parece válido. Confira se começa com https:// e tente de novo.","bad");return;
+    publishMsg("Esse endereço não parece válido. Confira se começa com https:// e tente de novo.","bad");return "";
   }
   var local=/^(localhost|127\.0\.0\.1)$/.test(url.hostname);
   if(url.protocol!=="https:"&&!local){
-    publishMsg("O endereço precisa ser HTTPS: sem isso, Android e iPhone não liberam a câmera.","bad");return;
+    publishMsg("O endereço precisa ser HTTPS: sem isso, Android e iPhone não liberam a câmera.","bad");return "";
   }
-  var link=buildViewerLink(base);
-  var ecc=link.length>1300?"L":"M";
-  if(!drawQr($("qrCanvas"),link,ecc)){
-    publishMsg("As cenas ficaram grandes demais para caber num QR Code só. Reduza o número de cenas ou de elementos e gere de novo.","bad");return;
-  }
-  generatedLink=link;
-  $("qrEmpty").hidden=true;$("qrResult").hidden=false;
-  $("qrCardTitle").textContent=project.title;
-  $("qrLink").textContent=link;
-  renderPublish();
+  return base;
+}
+function publishWarnings(link){
   var warnings=[];
   var scenesWithTarget=project.scenes.filter(function(sc){return !!sc.target;});
   var allTargetUrls=scenesWithTarget.length>0&&scenesWithTarget.every(function(sc){return !!sc.target.url;});
@@ -3777,23 +3860,171 @@ function generateQr(){
     warnings.push(localEls+(localEls===1?" elemento está só local":" elementos estão só locais")+" e aparece como caixa marcada no celular — hospede o arquivo e cole o endereço na aba do elemento");
   }
   if(project.splash&&project.splash.dataUrl&&!project.splash.url){
-    warnings.push("a tela de apresentação está só local e não viaja no QR Code — no celular do cliente aparece a logo ZOOMBIZZ; hospede a imagem da empresa e cole o endereço em “Tela de apresentação do visitante” para ela aparecer");
+    warnings.push("a tela de apresentação está só local e não viaja no arquivo do projeto publicado — no celular do cliente aparece a logo ZOOMBIZZ; hospede a imagem da empresa e cole o endereço em “Tela de apresentação do visitante” para ela aparecer");
   }
-  if(link.length>1300){
-    warnings.push("o QR ficou denso (muitas cenas/elementos/endereços): imprima grande, pelo menos 6 × 6 cm, para a câmera ler de primeira");
+  if(linkMode==="long"&&link.length>1300){
+    warnings.push("o QR de link completo ficou denso (muitas cenas/elementos/endereços) e a câmera pode não ler — para entregar, use o link curto; se for imprimir este, pelo menos 6 × 6 cm");
   }
-  if(warnings.length){
+  return warnings;
+}
+function generateQr(opts){
+  syncPublishFields();
+  if(!project.scenes.length){
+    publishMsg("Crie pelo menos uma cena antes de publicar: monte o target e os elementos, depois gere o QR Code.","warn");
+    return;
+  }
+  var base=validatePublicBase();
+  if(!base)return;
+  var slug=currentSlug();
+  if(linkMode==="short"&&slugTouched)$("projectSlug").value=slug;
+  var link=linkMode==="short"?buildShortViewerLink(base,slug):buildViewerLink(base);
+  /* link curto tem ~40 caracteres: QR simples (29×29) mesmo com
+     correção de erro M — bem diferente do link completo, que passava
+     de 130 módulos e a câmera não lia */
+  var ecc=link.length>1300?"L":"M";
+  if(!drawQr($("qrCanvas"),link,ecc)){
+    publishMsg("As cenas ficaram grandes demais para caber num QR Code só. Use o link curto ou reduza o número de cenas/elementos e gere de novo.","bad");return;
+  }
+  generatedLink=link;
+  $("qrEmpty").hidden=true;$("qrResult").hidden=false;
+  $("qrCardTitle").textContent=project.title;
+  $("qrLink").textContent=link;
+  $("checkFileRow").hidden=linkMode!=="short";
+  $("qrLinkInfo").textContent=linkMode==="short"
+    ?"Link curto com "+link.length+" caracteres — QR simples, com poucos quadradinhos, fácil de ler na tela do PC e impresso. Ao abrir, o celular baixa o arquivo "+projectFilePath(slug)+" hospedado no site."
+    :"Link completo com "+link.length+" caracteres embutidos no código — QR denso, só para teste rápido. Para imprimir e entregar ao cliente, prefira o link curto.";
+  $("qrResultNote").innerHTML=linkMode==="short"
+    ?"A folha junta o <b>QR Code</b> e a <b>imagem de cada target</b> numa página só, para você mandar ao cliente imprimir e testar. Editou o projeto depois? Baixe o <b>arquivo do projeto</b> de novo e substitua em <b>arquivos/</b> no repositório — o QR Code continua o mesmo, sem reimprimir."
+    :"A folha junta o <b>QR Code</b> e a <b>imagem de cada target</b> numa página só, para você mandar ao cliente imprimir e testar. Este QR vale para as cenas <b>no momento da geração</b> — editou depois, gere de novo.";
+  renderPublish();
+  var warnings=publishWarnings(link);
+  if(linkMode==="short"&&opts&&opts.check){
+    publishMsg("QR Code curto gerado. Conferindo se o arquivo "+projectFilePath(slug)+" já está no site…","");
+    checkProjectFile(warnings);
+  }else if(warnings.length){
     publishMsg("QR Code gerado, mas atenção: "+warnings.join("; ")+".","warn");
+  }else if(linkMode==="short"){
+    publishMsg("QR Code curto gerado com as "+project.scenes.length+" cena(s) do projeto. Baixe o arquivo do projeto, suba em arquivos/ no repositório e toque em “Conferir arquivo no site” antes de entregar.","ok");
   }else{
     publishMsg("QR Code gerado com as "+project.scenes.length+" cena(s) do projeto. Baixe a folha do cliente (QR + artes) e mande para ele imprimir e testar.","ok");
   }
 }
-$("generateQrBtn").addEventListener("click",generateQr);
+/* baixa o arquivo do projeto publicado: é ele que vai para
+   arquivos/projeto-<nome-curto>.json no repositório do site */
+function downloadProjectFile(){
+  syncPublishFields();
+  if(!project.scenes.length){
+    publishMsg("Crie pelo menos uma cena antes de baixar o arquivo do projeto: monte o target e os elementos primeiro.","warn");
+    return;
+  }
+  var slug=currentSlug();
+  if(slugTouched)$("projectSlug").value=slug;
+  var payload=compactProject();
+  payload.nomeCurto=slug;
+  var blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=projectFileName(slug);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  var warnings=publishWarnings("");
+  publishMsg("Arquivo "+projectFileName(slug)+" baixado. Suba ele no repositório do site, dentro da pasta arquivos/, sem trocar o nome — depois gere o QR Code e toque em “Conferir arquivo no site”."+
+    (warnings.length?" Atenção: "+warnings.join("; ")+".":""),
+    warnings.length?"warn":"ok");
+}
+/* busca o projeto hospedado: arquivos/projeto-<nome>.json
+   (e, se não houver, o mesmo nome com .b64 no fim) */
+function fetchHostedProject(slug,base){
+  var paths=[projectFilePath(slug),projectFilePath(slug)+".b64"];
+  function attempt(i){
+    if(i>=paths.length){
+      var err=new Error("arquivo do projeto não encontrado");err.notFound=true;throw err;
+    }
+    var url;
+    try{url=new URL(paths[i],base).href;}catch(e){url=paths[i];}
+    /* sem travar para sempre numa rede ruim: 12s e desiste */
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},12000):null;
+    return fetch(url,{cache:"no-cache",signal:ctrl?ctrl.signal:undefined}).then(function(res){
+      if(timer)clearTimeout(timer);
+      if(!res.ok)return attempt(i+1);
+      return res.text().then(function(text){
+        var json=text;
+        if(/\.b64$/i.test(paths[i]))json=new TextDecoder().decode(decodeBase64Bytes(text));
+        var data=JSON.parse(json);
+        var loaded=projectFromData(data);
+        if(!loaded)throw new Error("arquivo do projeto inválido");
+        return {data:data,project:loaded,path:paths[i]};
+      });
+    });
+  }
+  return attempt(0);
+}
+function checkProjectFile(warnings){
+  warnings=warnings||[];
+  syncPublishFields();
+  var base=validatePublicBase();
+  if(!base)return;
+  var slug=currentSlug();
+  var btn=$("checkProjectFileBtn");
+  btn.disabled=true;btn.textContent="Conferindo…";
+  /* base de pasta: garante a barra final para resolver arquivos/… */
+  var fileBase=base.split("#")[0];
+  if(!/\/$/.test(fileBase)&&!/\.html?$/i.test(fileBase))fileBase+="/";
+  fetchHostedProject(slug,fileBase).then(function(found){
+    btn.disabled=false;btn.textContent="Conferir arquivo no site";
+    var n=found.project.scenes.length;
+    var stale=found.project.title!==project.title||n!==project.scenes.length;
+    var msg="Arquivo no ar ✓ — "+found.path+" carregou com "+n+(n===1?" cena":" cenas")+
+      " (“"+found.project.title+"”). O QR Code curto está pronto para escanear e imprimir.";
+    if(stale){
+      msg="Arquivo no ar, mas parece ser de uma versão anterior (“"+found.project.title+"”, "+n+(n===1?" cena":" cenas")+
+        "). Se você editou o projeto, baixe o arquivo de novo e substitua em arquivos/ — o QR continua o mesmo.";
+    }
+    if(warnings.length)msg+=" Atenção: "+warnings.join("; ")+".";
+    publishMsg(msg,(stale||warnings.length)?"warn":"ok");
+  }).catch(function(err){
+    btn.disabled=false;btn.textContent="Conferir arquivo no site";
+    var msg;
+    if(err&&err.notFound){
+      msg="Ainda não encontrei "+projectFilePath(slug)+" no site. Baixe o arquivo do projeto, suba ele para a pasta arquivos/ do repositório sem trocar o nome, aguarde cerca de um minuto e confira de novo — o QR Code só abre a experiência depois disso.";
+    }else{
+      msg="Não consegui conferir o arquivo daqui (rede ou permissão do navegador). Abra o link curto no celular: se a experiência carregar, o arquivo está no ar.";
+    }
+    if(warnings.length)msg+=" Atenção: "+warnings.join("; ")+".";
+    publishMsg(msg,"warn");
+  });
+}
+function setLinkMode(mode){
+  linkMode=mode;
+  $("linkModeShort").setAttribute("aria-pressed",mode==="short"?"true":"false");
+  $("linkModeLong").setAttribute("aria-pressed",mode==="long"?"true":"false");
+  $("slugBox").hidden=mode!=="short";
+  $("longLinkNote").hidden=mode!=="long";
+  updateShortLinkPreview();
+  if(activeTab==="publicar")renderPublish();
+  if(generatedLink)generateQr();
+}
+$("linkModeShort").addEventListener("click",function(){setLinkMode("short");});
+$("linkModeLong").addEventListener("click",function(){setLinkMode("long");});
+$("downloadProjectFileBtn").addEventListener("click",downloadProjectFile);
+$("checkProjectFileBtn").addEventListener("click",function(){
+  syncPublishFields();
+  checkProjectFile(publishWarnings(generatedLink));
+});
+$("generateQrBtn").addEventListener("click",function(){generateQr({check:true});});
 $("projectTitle").addEventListener("input",function(e){
   project.title=e.target.value;
+  updateShortLinkPreview();
   if(generatedLink)generateQr();
 });
-$("publicUrl").addEventListener("input",function(){if(generatedLink)generateQr();});
+$("projectSlug").addEventListener("input",function(e){
+  slugTouched=e.target.value.trim()!=="";
+  updateShortLinkPreview();
+  if(generatedLink&&linkMode==="short")generateQr();
+});
+$("publicUrl").addEventListener("input",function(){
+  updateShortLinkPreview();
+  if(generatedLink)generateQr();
+});
 $("mindUrl").addEventListener("input",function(e){
   project.mindUrl=safeFileUrl(e.target.value);
   if(activeTab==="publicar")renderPublish();
@@ -3970,7 +4201,7 @@ $("downloadSheetBtn").addEventListener("click",function(){
    com o círculo de progresso padrão da plataforma por cima, enquanto
    a câmera e o reconhecimento abrem. Sem imagem escolhida, logo
    ZOOMBIZZ. Envio local vale para testar; endereço hospedado (inclusive
-   .b64) viaja no link do QR Code e aparece no celular do cliente. */
+   .b64) viaja no arquivo do projeto publicado e aparece no celular do cliente. */
 var SPLASH_DEFAULT_SRC="data:image/png;base64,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";
 function emptySplash(){return {name:"",dataUrl:"",url:""};}
 function normalizeSplash(raw){
@@ -4024,7 +4255,7 @@ function updateSplashEditor(keepInput){
   setSplashImageEl($("splashThumb"),splash.dataUrl||splash.url||SPLASH_DEFAULT_SRC);
   $("splashName").textContent=custom?(splash.name||fileNameFromUrl(splash.url)||"Imagem da empresa"):"Logo ZOOMBIZZ (padrão)";
   $("splashMeta").textContent=splash.url
-    ?"Imagem hospedada em "+splash.url+" — viaja no link do QR Code e aparece em tela cheia no celular do cliente enquanto a câmera abre."+(isB64Url(splash.url)?" Endereço .b64: o base64 é decodificado ao carregar.":"")
+    ?"Imagem hospedada em "+splash.url+" — viaja no arquivo do projeto publicado e aparece em tela cheia no celular do cliente enquanto a câmera abre."+(isB64Url(splash.url)?" Endereço .b64: o base64 é decodificado ao carregar.":"")
     :splash.dataUrl
       ?"Imagem enviada do seu arquivo — aparece na pré-visualização e no teste como visitante aqui. Para aparecer no celular do cliente, hospede a imagem no repositório do site e cole o endereço abaixo."
       :"Nenhuma imagem escolhida: o visitante vê a logo ZOOMBIZZ com “Aguarde” e o círculo de progresso enquanto a câmera abre.";
@@ -4238,7 +4469,19 @@ $("viewerStartBtn").addEventListener("click",function(){
     err.textContent=e.message;err.style.display="block";
   });
 });
+/* link curto novo: #p=<nome-curto> (só letras minúsculas, números e
+   hífen). O p= dos links antigos é o projeto inteiro codificado —
+   bem mais longo e com maiúsculas/underline — então não confunde. */
+function hostedProjectSlug(){
+  var hash=window.location.hash||"";
+  var m=hash.match(/^#p=([A-Za-z0-9][A-Za-z0-9-]{0,39})(?=&|$)/)
+    ||hash.match(/(?:^#|[#&])p=([a-z0-9][a-z0-9-]{0,39})(?=&|$)/);
+  if(m)return m[1].toLowerCase();
+  var q=(window.location.search||"").match(/[?&]p=([A-Za-z0-9][A-Za-z0-9-]{0,39})(?=&|$)/);
+  return q?q[1].toLowerCase():"";
+}
 function parseViewerLink(){
+  /* links antigos de link completo: #visualizar&p=<projeto codificado> */
   var hash=window.location.hash||"";
   if(hash.indexOf("visualizar")===-1)return false;
   var m=hash.match(/[?&]p=([A-Za-z0-9\-_]+)/)||hash.match(/p=([A-Za-z0-9\-_]+)/);
@@ -4250,9 +4493,49 @@ function parseViewerLink(){
   }
   return true;
 }
+var VIEWER_DEFAULT_TEXT="Toque no botão, permita o uso da câmera e aponte o celular para a <b>arte impressa</b> (cartaz, embalagem, cartão). A cena aparece sobre ela — sem instalar aplicativo, no Android e no iPhone.";
+var currentShortSlug="";
+function loadShortLinkProject(slug){
+  currentShortSlug=slug;
+  $("viewerTitle").textContent="Carregando a experiência…";
+  $("viewerText").textContent="Buscando o arquivo do projeto no site ("+projectFilePath(slug)+")…";
+  $("viewerStartBtn").hidden=true;
+  $("viewerRetryBtn").hidden=true;
+  $("viewerErr").style.display="none";
+  fetchHostedProject(slug,window.location.href).then(function(found){
+    project=found.project;
+    $("projectTitle").value=project.title||"Minha experiência RA";
+    $("mindUrl").value=project.mindUrl||"";
+    updateSplashEditor();applySplashImage();
+    if(project.scenes.length){
+      currentId=project.scenes[0].id;
+      selectedElementId=project.scenes[0].elements.length?project.scenes[0].elements[0].id:null;
+    }
+    renderRail();rebuildTarget();rebuildContent();refreshPanel();
+    renderAllElements();renderMediaLists();renderButtonEditor();renderArButtons();
+    applyEffects();applyVisibility();updateMarkerUI();updatePlayPauseLabel();
+    updateMindUI();updateShortLinkPreview();
+    $("viewerText").innerHTML=VIEWER_DEFAULT_TEXT;
+    $("viewerStartBtn").hidden=false;
+    $("viewerStartBtn").disabled=false;
+    $("viewerStartBtn").textContent="Abrir a câmera e escanear a arte";
+    enterViewer(true);
+  }).catch(function(err){
+    $("viewerTitle").textContent="Não consegui abrir esta experiência";
+    $("viewerText").innerHTML=(err&&err.notFound)
+      ?"Não encontrei o arquivo <b>"+projectFilePath(slug)+"</b> no site. Se você acabou de publicar, suba esse arquivo para a pasta <b>arquivos/</b> do repositório, sem trocar o nome, aguarde cerca de um minuto e tente de novo."
+      :"Falha ao baixar o arquivo do projeto ("+projectFilePath(slug)+"). Confira a internet do celular e tente de novo.";
+    $("viewerStartBtn").hidden=true;
+    $("viewerRetryBtn").hidden=false;
+  });
+}
+$("viewerRetryBtn").addEventListener("click",function(){
+  if(currentShortSlug)loadShortLinkProject(currentShortSlug);
+});
 
 /* início: ambiente vazio, sem cenas de demonstração */
-var openedFromQr=parseViewerLink();
+var shortSlug=hostedProjectSlug();
+var openedFromQr=shortSlug?true:parseViewerLink();
 $("projectTitle").value=project.title||"Minha experiência RA";
 $("mindUrl").value=project.mindUrl||"";
 updateSplashEditor();
@@ -4265,12 +4548,14 @@ renderRail();rebuildTarget();rebuildContent();refreshPanel();
 renderAllElements();renderMediaLists();renderButtonEditor();renderArButtons();
 applyEffects();applyVisibility();updateMarkerUI();updatePlayPauseLabel();
 updateMindUI();
+updateShortLinkPreview();
 resize();requestAnimationFrame(tick);
 if(openedFromQr)enterViewer(true);
 else{
   ensureSceneFiles(scene());
   scheduleCompile();
 }
+if(shortSlug)loadShortLinkProject(shortSlug);
 </script>
 </body>
 </html>
