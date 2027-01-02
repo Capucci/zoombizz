@@ -398,10 +398,10 @@ body.viewer #viewerExit.show{display:block}
               <input type="file" id="targetFile" accept="image/*">
             </label>
             <div class="url-add">
-              <input type="url" id="targetUrlInput" placeholder="ou cole o endereço da imagem do target — ex.: arquivos/cliente/cartaz.jpg" autocomplete="off" spellcheck="false" aria-label="Endereço da imagem do target hospedada">
+              <input type="url" id="targetUrlInput" placeholder="ou cole o endereço da imagem do target — ex.: arquivos/cartaz.png ou arquivos/cartaz.png.b64" autocomplete="off" spellcheck="false" aria-label="Endereço da imagem do target hospedada">
               <button class="btn" id="targetUrlBtn">Usar endereço</button>
             </div>
-            <p class="note">Com o endereço da imagem hospedada no repositório do site, a arte também viaja no link do QR Code.</p>
+            <p class="note">Com o endereço da imagem hospedada no repositório do site, a arte também viaja no link do QR Code. Endereço terminado em <b>.b64</b> também vale: a plataforma decodifica o base64 e usa a imagem original.</p>
           </div>
           <div id="targetCurrent" hidden>
             <div class="target-card">
@@ -469,10 +469,10 @@ body.viewer #viewerExit.show{display:block}
             <input type="file" id="modelFile" accept=".glb,.gltf,model/gltf-binary">
           </label>
           <div class="url-add">
-            <input type="url" id="modelUrlInput" placeholder="ou cole o endereço do .glb hospedado — ex.: arquivos/cliente/mascote.glb" autocomplete="off" spellcheck="false" aria-label="Endereço do modelo 3D hospedado">
+            <input type="url" id="modelUrlInput" placeholder="ou cole o endereço do .glb hospedado — ex.: arquivos/mascote.glb ou arquivos/mascote.glb.b64" autocomplete="off" spellcheck="false" aria-label="Endereço do modelo 3D hospedado">
             <button class="btn" id="modelUrlBtn">Usar endereço</button>
           </div>
-          <p class="note">Arquivo local vale para <b>testar no PC</b>. Para o mascote aparecer no <b>celular do cliente</b>, hospede o .glb no repositório do site e cole o endereço aqui — ele viaja no link do QR Code.</p>
+          <p class="note">Arquivo local vale para <b>testar no PC</b>. Para o mascote aparecer no <b>celular do cliente</b>, hospede o .glb no repositório do site e cole o endereço aqui — ele viaja no link do QR Code. Endereço <b>.glb.b64</b> também vale: o base64 é decodificado ao carregar.</p>
           <div class="el-list" id="list-modelo"></div>
           <div id="editor-modelo"></div>
         </div>
@@ -502,10 +502,10 @@ body.viewer #viewerExit.show{display:block}
             <input type="file" id="imageFile" accept="image/*">
           </label>
           <div class="url-add">
-            <input type="url" id="imageUrlInput" placeholder="ou cole o endereço da imagem hospedada — ex.: arquivos/cliente/logo.png" autocomplete="off" spellcheck="false" aria-label="Endereço da imagem hospedada">
+            <input type="url" id="imageUrlInput" placeholder="ou cole o endereço da imagem hospedada — ex.: arquivos/logo.png ou arquivos/logo.png.b64" autocomplete="off" spellcheck="false" aria-label="Endereço da imagem hospedada">
             <button class="btn" id="imageUrlBtn">Usar endereço</button>
           </div>
-          <p class="note">Com o endereço hospedado, a imagem carrega também no <b>celular do cliente</b>.</p>
+          <p class="note">Com o endereço hospedado, a imagem carrega também no <b>celular do cliente</b> — inclusive endereço <b>.b64</b>, decodificado ao carregar. É assim que um botão-imagem (ex.: o botão URL) entra na cena.</p>
           <div class="el-list" id="list-imagem"></div>
           <div id="editor-imagem"></div>
         </div>
@@ -520,10 +520,10 @@ body.viewer #viewerExit.show{display:block}
             <input type="file" id="videoFile" accept="video/*">
           </label>
           <div class="url-add">
-            <input type="url" id="videoUrlInput" placeholder="ou cole o endereço do vídeo hospedado — ex.: arquivos/cliente/video.mp4" autocomplete="off" spellcheck="false" aria-label="Endereço do vídeo hospedado">
+            <input type="url" id="videoUrlInput" placeholder="ou cole o endereço do vídeo hospedado — ex.: arquivos/video.mp4 ou arquivos/video.mp4.b64" autocomplete="off" spellcheck="false" aria-label="Endereço do vídeo hospedado">
             <button class="btn" id="videoUrlBtn">Usar endereço</button>
           </div>
-          <p class="note">Com o endereço hospedado, o vídeo carrega também no <b>celular do cliente</b>.</p>
+          <p class="note">Com o endereço hospedado, o vídeo carrega também no <b>celular do cliente</b> — inclusive endereço <b>.b64</b>, decodificado ao carregar.</p>
           <div class="el-list" id="list-video"></div>
           <div id="editor-video"></div>
         </div>
@@ -553,10 +553,10 @@ body.viewer #viewerExit.show{display:block}
             <input type="file" id="audioFile" accept="audio/*">
           </label>
           <div class="url-add">
-            <input type="url" id="audioUrlInput" placeholder="ou cole o endereço do áudio hospedado — ex.: arquivos/cliente/fala.mp3" autocomplete="off" spellcheck="false" aria-label="Endereço do áudio hospedado">
+            <input type="url" id="audioUrlInput" placeholder="ou cole o endereço do áudio hospedado — ex.: arquivos/fala.mp3 ou arquivos/fala.mp3.b64" autocomplete="off" spellcheck="false" aria-label="Endereço do áudio hospedado">
             <button class="btn" id="audioUrlBtn">Usar endereço</button>
           </div>
-          <p class="note">Com o endereço hospedado, o áudio carrega também no <b>celular do cliente</b>.</p>
+          <p class="note">Com o endereço hospedado, o áudio carrega também no <b>celular do cliente</b> — inclusive endereço <b>.b64</b>, decodificado ao carregar.</p>
           <div class="el-list" id="list-audio"></div>
           <div id="editor-audio"></div>
         </div>
@@ -593,7 +593,7 @@ body.viewer #viewerExit.show{display:block}
           <h2>Publicar a experiência</h2>
           <ol class="steps">
             <li>Confira as cenas e os targets na lista abaixo. Ao carregar cada arte, a plataforma já compila o <b>arquivo de reconhecimento (.mind)</b> de todas elas.</li>
-            <li>Hospede os arquivos no <b>repositório do site</b> — o .mind, o .glb, o vídeo, o áudio e as imagens — e cole os endereços: o do .mind logo abaixo, os dos elementos nas abas de cada um. É assim que tudo carrega no celular do cliente.</li>
+            <li>Hospede os arquivos no <b>repositório do site</b> — o .mind, o .glb, o vídeo, o áudio e as imagens — e cole os endereços: o do .mind logo abaixo, os dos elementos nas abas de cada um. Endereço terminado em <b>.b64</b> também vale em todos os campos — a plataforma decodifica o base64 ao carregar. É assim que tudo carrega no celular do cliente.</li>
             <li>Gere o <b>QR Code</b> e baixe a <b>folha do cliente</b>: QR Code + imagem de cada arte, prontos para imprimir e enviar.</li>
             <li>O cliente aponta a <b>câmera nativa do Android ou iPhone</b> para o QR Code: a experiência abre no navegador, sem instalar aplicativo. Dentro dela, ele aponta para a <b>arte impressa</b> e a cena aparece sobre ela — cada arte mostra a sua cena. Perdeu a arte de vista, tudo pausa.</li>
           </ol>
@@ -601,7 +601,7 @@ body.viewer #viewerExit.show{display:block}
         </div>
         <div class="group">
           <h2>Reconhecimento da arte (.mind)</h2>
-          <p class="note" style="margin:0 0 12px">O arquivo <b>.mind</b> guarda o reconhecimento de <b>todas as artes</b> do projeto (uma por cena). Baixe, suba no repositório do site — por exemplo em <b>arquivos/targets.mind</b> — e cole o endereço aqui: ele viaja no link do QR Code e o celular do cliente reconhece a arte impressa.</p>
+          <p class="note" style="margin:0 0 12px">O arquivo <b>.mind</b> guarda o reconhecimento de <b>todas as artes</b> do projeto (uma por cena). Baixe, suba no repositório do site — por exemplo em <b>arquivos/targets.mind</b> ou <b>arquivos/targets.mind.b64</b> — e cole o endereço aqui: ele viaja no link do QR Code e o celular do cliente reconhece a arte impressa.</p>
           <div class="mind-progress" id="mindProgressPublish" hidden><div class="fill" id="mindProgressPublishFill"></div></div>
           <p class="note" id="mindStatusPublish" role="status" style="margin:0 0 12px"></p>
           <div class="btn-row">
@@ -609,7 +609,7 @@ body.viewer #viewerExit.show{display:block}
             <label class="btn" style="cursor:pointer">Carregar .mind do meu PC<input type="file" id="mindFile" accept=".mind,application/octet-stream" hidden></label>
           </div>
           <div class="field" style="margin-top:14px"><label for="mindUrl">Endereço do .mind hospedado</label>
-            <input type="url" id="mindUrl" placeholder="arquivos/targets.mind ou https://www.zoombizzarstudio.com/arquivos/targets.mind" autocomplete="off" spellcheck="false">
+            <input type="url" id="mindUrl" placeholder="arquivos/targets.mind, arquivos/targets.mind.b64 ou a URL completa" autocomplete="off" spellcheck="false">
           </div>
           <p class="note">Editou alguma arte depois de hospedar? Baixe o .mind novo e substitua o arquivo no repositório — o endereço continua o mesmo.</p>
         </div>
@@ -711,7 +711,83 @@ function safeFileUrl(u){
 function fileNameFromUrl(u){
   var clean=(u||"").split(/[?#]/)[0];
   var parts=clean.split("/");
-  return parts[parts.length-1]||"";
+  /* endereço .b64 guarda o arquivo original codificado em base64:
+     o nome de verdade é o de dentro (mascote.glb.b64 -> mascote.glb) */
+  return (parts[parts.length-1]||"").replace(/\.b64$/i,"");
+}
+/* Arquivo hospedado em base64: o envio ao repositório só aceita texto,
+   então o arquivo original vai codificado num endereço terminado em
+   .b64 (ex.: arquivos/MascoteDancaSalsa.glb.b64). Ao carregar, a
+   plataforma baixa o texto, decodifica para o arquivo original e usa
+   normalmente — vale para .glb, imagem, vídeo, áudio, target e .mind.
+   O endereço .b64 é o que fica guardado e viaja no link do QR Code. */
+function isB64Url(u){
+  return /\.b64($|[?#])/i.test(u||"");
+}
+function mimeFromFileName(name){
+  var ext=(String(name||"").split(".").pop()||"").toLowerCase();
+  var map={glb:"model/gltf-binary",gltf:"model/gltf+json",
+    png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",gif:"image/gif",
+    webp:"image/webp",svg:"image/svg+xml",bmp:"image/bmp",avif:"image/avif",
+    mp4:"video/mp4",webm:"video/webm",mov:"video/quicktime",m4v:"video/mp4",
+    mp3:"audio/mpeg",wav:"audio/wav",ogg:"audio/ogg",oga:"audio/ogg",
+    m4a:"audio/mp4",aac:"audio/aac",flac:"audio/flac"};
+  return map[ext]||"application/octet-stream";
+}
+function decodeBase64Bytes(text){
+  var b64=String(text||"").trim();
+  var comma=b64.indexOf(",");
+  if(/^data:/i.test(b64)&&comma>=0)b64=b64.slice(comma+1);
+  b64=b64.replace(/\s+/g,"").replace(/-/g,"+").replace(/_/g,"/");
+  if(!b64||!/^[A-Za-z0-9+/]+={0,2}$/.test(b64)){
+    throw new Error("o conteúdo desse endereço .b64 não é base64 válido");
+  }
+  while(b64.length%4)b64+="=";
+  var bin;
+  try{bin=atob(b64);}catch(e){
+    throw new Error("não consegui decodificar o arquivo .b64 desse endereço");
+  }
+  if(!bin.length)throw new Error("o arquivo .b64 desse endereço veio vazio");
+  var bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i+=0x8000){
+    var end=Math.min(i+0x8000,bin.length);
+    for(var j=i;j<end;j++)bytes[j]=bin.charCodeAt(j);
+  }
+  return bytes;
+}
+function fetchHostedBytes(url){
+  return fetch(url).then(function(res){
+    if(!res.ok)throw new Error("arquivo não encontrado nesse endereço ("+res.status+")");
+    if(isB64Url(url)){
+      return res.text().then(function(text){return decodeBase64Bytes(text);});
+    }
+    return res.arrayBuffer().then(function(buffer){return new Uint8Array(buffer);});
+  });
+}
+var b64ResolvedCache={};
+function resolveHostedUrl(url){
+  /* devolve um endereço utilizável: o próprio, ou um blob: com o
+     arquivo original já decodificado do .b64 */
+  if(!url||!isB64Url(url))return Promise.resolve(url||"");
+  if(b64ResolvedCache[url])return b64ResolvedCache[url];
+  var promise=fetchHostedBytes(url).then(function(bytes){
+    var blob=new Blob([bytes],{type:mimeFromFileName(fileNameFromUrl(url))});
+    return URL.createObjectURL(blob);
+  }).catch(function(err){
+    delete b64ResolvedCache[url];
+    throw err;
+  });
+  b64ResolvedCache[url]=promise;
+  return promise;
+}
+function setHostedImgSrc(img,src){
+  if(!src)return;
+  if(!isB64Url(src)){
+    if(!/^data:/i.test(src))img.crossOrigin="anonymous";
+    img.src=src;
+    return;
+  }
+  resolveHostedUrl(src).then(function(resolved){img.src=resolved;}).catch(function(){});
 }
 var uidSeq=1;
 function uid(){return "id"+(uidSeq++)+"_"+Date.now().toString(36);}
@@ -875,8 +951,18 @@ function rebuildTarget(){
     new THREE.MeshStandardMaterial({color:s.target?0xffb020:0x39414f,roughness:0.5,metalness:0.2}));
   frame.rotation.x=-Math.PI/2;frame.position.y=-0.012;frame.receiveShadow=true;targetGroup.add(frame);
   var planeMat;
-  if(s.target&&s.target.dataUrl){
-    var tex=new THREE.TextureLoader().load(s.target.dataUrl);
+  var targetSrc=s.target?(s.target.dataUrl||s.target._resolvedSrc||
+    (s.target.url&&!isB64Url(s.target.url)?s.target.url:"")):"";
+  if(s.target&&s.target.url&&isB64Url(s.target.url)&&!s.target.dataUrl&&!s.target._resolvedSrc){
+    var targetObj=s.target;
+    resolveHostedUrl(targetObj.url).then(function(resolved){
+      targetObj._resolvedSrc=resolved;
+      var cur=scene();
+      if(cur&&cur.target===targetObj)rebuildTarget();
+    }).catch(function(){});
+  }
+  if(targetSrc){
+    var tex=new THREE.TextureLoader().load(targetSrc);
     tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
     planeMat=new THREE.MeshStandardMaterial({map:tex,roughness:0.85});
   }else{
@@ -989,10 +1075,12 @@ function buildElementObject(el){
       g.add(placeholderBox(el,0xffb020,rt.loading?"MODELO 3D · carregando…":el.needsFile?"MODELO 3D · sem arquivo":"MODELO 3D"));
     }
   }else if(el.kind==="imagem"){
-    var imgSrc=el.dataUrl||el.fileUrl;
+    var imgSrc=el.dataUrl||(rt._resolvedFor===el.fileUrl?rt.resolvedSrc:"")||
+      (el.fileUrl&&!isB64Url(el.fileUrl)?el.fileUrl:"");
+    if(!imgSrc&&el.fileUrl&&isB64Url(el.fileUrl))ensureElementFile(el,false);
     if(imgSrc){
       var img=new Image();
-      if(!el.dataUrl)img.crossOrigin="anonymous";
+      if(!el.dataUrl&&!/^blob:/i.test(imgSrc))img.crossOrigin="anonymous";
       img.onload=function(){
         var aspect=img.naturalWidth/Math.max(img.naturalHeight,1);
         var w,h;
@@ -1011,7 +1099,7 @@ function buildElementObject(el){
       };
       img.src=imgSrc;
     }else{
-      g.add(placeholderBox(el,0x2dd4ee,el.needsFile?"IMAGEM · sem arquivo":"IMAGEM"));
+      g.add(placeholderBox(el,0x2dd4ee,el.fileUrl&&isB64Url(el.fileUrl)&&!el.needsFile?"IMAGEM · carregando…":el.needsFile?"IMAGEM · sem arquivo":"IMAGEM"));
     }
   }else if(el.kind==="video"){
     var border=new THREE.Mesh(new THREE.PlaneGeometry(2.66,1.7),mat(0x141922,0.4,0.3));
@@ -1341,8 +1429,9 @@ function renderRail(){
     var b=document.createElement("button");b.className="scene-item";
     b.setAttribute("aria-current",String(sc.id===currentId));
     var thumb=document.createElement("span");thumb.className="scene-thumb";
-    if(sc.target&&sc.target.dataUrl){
-      var img=document.createElement("img");img.src=sc.target.dataUrl;img.alt="";
+    if(sc.target&&(sc.target.dataUrl||sc.target.url)){
+      var img=document.createElement("img");img.alt="";
+      setHostedImgSrc(img,sc.target.dataUrl||sc.target.url);
       thumb.appendChild(img);
     }else{
       var sp=document.createElement("span");sp.textContent="sem target";thumb.appendChild(sp);
@@ -1523,7 +1612,7 @@ function refreshPanel(){
   $("targetNone").hidden=!!s.target;
   $("targetCurrent").hidden=!s.target;
   if(s.target){
-    $("targetThumb").src=s.target.dataUrl;
+    setHostedImgSrc($("targetThumb"),s.target.dataUrl||s.target.url);
     $("targetName").textContent=s.target.name;
     var orient=s.target.aspect>1.05?"retangular (paisagem)":s.target.aspect<0.95?"retangular (retrato)":"quadrado";
     $("targetMeta").textContent=s.target.width+" × "+s.target.height+" px · formato "+orient+
@@ -1648,7 +1737,7 @@ var FILE_URL_EXAMPLE={modelo:"arquivos/cliente/mascote.glb",imagem:"arquivos/cli
   video:"arquivos/cliente/video.mp4",audio:"arquivos/cliente/fala.mp3"};
 function renderFileSection(wrap,el,kind){
   var sec=elSection(wrap,"Arquivo deste elemento",
-    "Arquivo enviado do PC vale para <b>testar aqui</b>. Para carregar no <b>celular do cliente</b>, hospede o arquivo no repositório do site e cole o endereço abaixo — ele viaja no link do QR Code.");
+    "Arquivo enviado do PC vale para <b>testar aqui</b>. Para carregar no <b>celular do cliente</b>, hospede o arquivo no repositório do site e cole o endereço abaixo — ele viaja no link do QR Code. Endereço terminado em <b>.b64</b> também vale: a plataforma decodifica o base64 e usa o arquivo original.");
   if(el.fileName&&!el.fileUrl){
     var local=document.createElement("p");local.className="note";local.style.margin="0 0 10px";
     local.innerHTML="Arquivo local atual: <b></b> (só neste PC).";
@@ -1669,7 +1758,7 @@ function renderFileSection(wrap,el,kind){
       ensureElementFile(el,true);
     }else{
       el.needsFile=kind==="imagem"?!el.dataUrl:!(el._rt&&(el._rt.model||el._rt.video||el._rt.audio));
-      if(el._rt)el._rt._loadedUrl="";
+      if(el._rt){el._rt._loadedUrl="";el._rt.resolvedSrc="";el._rt._resolvedFor="";}
     }
     renderAllElements();renderMediaLists();
     var again=$("elFileUrlInput");if(again)again.focus();
@@ -1678,7 +1767,7 @@ function renderFileSection(wrap,el,kind){
   var status=document.createElement("p");status.className="cmd-status";
   status.textContent=el.fileUrl
     ?(el.needsFile?"Não consegui carregar desse endereço — confira se o arquivo está no repositório e se o endereço está certo."
-      :"✓ Hospedado: este arquivo carrega no celular do cliente.")
+      :"✓ Hospedado: este arquivo carrega no celular do cliente."+(isB64Url(el.fileUrl)?" Endereço .b64: o base64 é decodificado ao carregar.":""))
     :"Sem endereço hospedado: no celular do cliente este elemento aparece como caixa marcada.";
   sec.appendChild(status);
 }
@@ -2073,11 +2162,35 @@ function ensureElementFile(el,force){
   if(!el||!el.fileUrl)return;
   el._rt=el._rt||{};
   if(!force&&el._rt._loadedUrl===el.fileUrl)return;
-  el._rt._loadedUrl=el.fileUrl;
-  if(el.kind==="modelo")loadModelInto(el,el.fileUrl);
-  else if(el.kind==="video")setupVideoEl(el,el.fileUrl);
-  else if(el.kind==="audio")setupAudioEl(el,el.fileUrl);
-  else if(el.kind==="imagem"&&isCurrentElement(el))rebuildContent();
+  var url=el.fileUrl;
+  el._rt._loadedUrl=url;
+  if(el.kind==="modelo"){
+    el._rt.loading=true;
+    if(isCurrentElement(el))rebuildContent();
+  }
+  /* endereço .b64: baixa o texto base64 e decodifica para o arquivo
+     original antes de usar; endereço comum passa direto */
+  resolveHostedUrl(url).then(function(resolved){
+    if(el.fileUrl!==url)return; /* o endereço mudou durante o download */
+    if(el.kind==="modelo")loadModelInto(el,resolved);
+    else if(el.kind==="video")setupVideoEl(el,resolved);
+    else if(el.kind==="audio")setupAudioEl(el,resolved);
+    else if(el.kind==="imagem"){
+      el._rt.resolvedSrc=resolved;
+      el._rt._resolvedFor=url;
+      el.needsFile=false;
+      if(isCurrentElement(el))rebuildContent();
+    }
+  }).catch(function(err){
+    if(el.fileUrl!==url)return;
+    el._rt.loading=false;
+    el._rt._loadedUrl="";
+    el.needsFile=true;
+    if(isCurrentElement(el)){rebuildContent();renderAllElements();renderMediaLists();}
+    showErr("Não consegui carregar "+(KIND_NAME[el.kind]||"o arquivo").toLowerCase()+
+      " desse endereço: "+((err&&err.message)||"erro desconhecido")+
+      ". Confira se o arquivo está hospedado no repositório e se o endereço está certo.");
+  });
 }
 function ensureSceneFiles(sc){
   if(sc)sc.elements.forEach(function(el){ensureElementFile(el,false);});
@@ -2326,15 +2439,24 @@ function handleTargetUrl(rawUrl){
     showErr("Esse endereço não parece válido. Cole o caminho da imagem no repositório (ex.: arquivos/cliente/cartaz.jpg) ou a URL completa começando com https://.");
     return;
   }
-  var img=new Image();
-  img.crossOrigin="anonymous";
-  img.onload=function(){
-    processTargetImage(img,fileNameFromUrl(url)||"target",url,/\.png($|\?)/i.test(url));
-  };
-  img.onerror=function(){
-    showErr("Não consegui carregar a imagem desse endereço — confira se ela está hospedada no repositório e se o endereço está certo.");
-  };
-  img.src=url;
+  /* endereço .b64 (ex.: arquivos/target-spliz.png.b64): decodifica o
+     base64 e avalia a imagem original; o endereço guardado é o .b64 */
+  resolveHostedUrl(url).then(function(resolved){
+    var img=new Image();
+    if(!/^blob:/i.test(resolved))img.crossOrigin="anonymous";
+    img.onload=function(){
+      processTargetImage(img,fileNameFromUrl(url)||"target",url,
+        /\.png$/i.test(fileNameFromUrl(url)));
+    };
+    img.onerror=function(){
+      showErr("Não consegui carregar a imagem desse endereço — confira se ela está hospedada no repositório e se o endereço está certo.");
+    };
+    img.src=resolved;
+  }).catch(function(err){
+    showErr("Não consegui carregar a imagem desse endereço: "+
+      ((err&&err.message)||"erro desconhecido")+
+      ". Confira se ela está hospedada no repositório e se o endereço está certo.");
+  });
 }
 function openTargetModal(){
   if(!pendingTarget)return;
@@ -2410,7 +2532,9 @@ function targetFilename(sc){
 }
 $("downloadTargetBtn").addEventListener("click",function(){
   var s=scene();if(!s||!s.target)return;
-  downloadDataUrl(s.target.dataUrl,targetFilename(s));
+  resolveHostedUrl(s.target.dataUrl||s.target.url).then(function(resolved){
+    downloadDataUrl(resolved,targetFilename(s));
+  }).catch(function(){showErr("Não consegui baixar a imagem desse target.");});
 });
 
 /* ---------------- Palco: arrastar, toque, simulação ---------------- */
@@ -2566,20 +2690,26 @@ function loadTargetCanvas(sc){
   return new Promise(function(resolve,reject){
     var src=sc.target.dataUrl||sc.target.url;
     if(!src){reject(new Error("A cena “"+sc.name+"” está sem imagem de target."));return;}
-    var img=new Image();
-    if(!sc.target.dataUrl)img.crossOrigin="anonymous";
-    img.onload=function(){
-      var scale=Math.min(1,1280/Math.max(img.naturalWidth,img.naturalHeight));
-      var cv=document.createElement("canvas");
-      cv.width=Math.max(8,Math.round(img.naturalWidth*scale));
-      cv.height=Math.max(8,Math.round(img.naturalHeight*scale));
-      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
-      resolve(cv);
-    };
-    img.onerror=function(){
-      reject(new Error("Não consegui carregar a imagem do target da cena “"+sc.name+"” para compilar o reconhecimento."));
-    };
-    img.src=src;
+    /* target hospedado em .b64: decodifica antes de compilar o .mind */
+    resolveHostedUrl(src).then(function(resolved){
+      var img=new Image();
+      if(!sc.target.dataUrl&&!/^blob:/i.test(resolved))img.crossOrigin="anonymous";
+      img.onload=function(){
+        var scale=Math.min(1,1280/Math.max(img.naturalWidth,img.naturalHeight));
+        var cv=document.createElement("canvas");
+        cv.width=Math.max(8,Math.round(img.naturalWidth*scale));
+        cv.height=Math.max(8,Math.round(img.naturalHeight*scale));
+        cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+        resolve(cv);
+      };
+      img.onerror=function(){
+        reject(new Error("Não consegui carregar a imagem do target da cena “"+sc.name+"” para compilar o reconhecimento."));
+      };
+      img.src=resolved;
+    }).catch(function(err){
+      reject(new Error("Não consegui carregar a imagem do target da cena “"+sc.name+
+        "” para compilar o reconhecimento: "+((err&&err.message)||"erro desconhecido")+"."));
+    });
   });
 }
 function compileProjectTargets(force){
@@ -2717,11 +2847,9 @@ function fetchMindUrl(){
   var url=safeFileUrl(project.mindUrl||"");
   if(!url)return Promise.resolve(null);
   if(viewerMode)setViewerStatus("Baixando o reconhecimento da arte…");
-  return fetch(url).then(function(res){
-    if(!res.ok)throw new Error("O arquivo .mind não foi encontrado nesse endereço ("+res.status+").");
-    return res.arrayBuffer();
-  }).then(function(buffer){
-    mindState.buffer=new Uint8Array(buffer);
+  /* .mind hospedado direto ou em .b64 (targets.mind.b64): decodifica */
+  return fetchHostedBytes(url).then(function(bytes){
+    mindState.buffer=bytes;
     mindState.source="url";
     mindState.status="ready";
     mindState._loadedForSig=targetSignature();
@@ -3327,7 +3455,8 @@ function renderPublish(){
   }
   withTarget.forEach(function(sc){
     var row=document.createElement("div");row.className="target-dl";
-    var img=document.createElement("img");img.src=sc.target.dataUrl||sc.target.url;img.alt="Target da cena "+sc.name;
+    var img=document.createElement("img");img.alt="Target da cena "+sc.name;
+    setHostedImgSrc(img,sc.target.dataUrl||sc.target.url);
     var main=document.createElement("div");main.className="td-main";
     var nm=document.createElement("div");nm.className="td-name";nm.textContent=sc.name;
     var sub=document.createElement("div");sub.className="td-sub";
@@ -3335,7 +3464,11 @@ function renderPublish(){
       (sc.target.score?" · nota "+sc.target.score.score+"/100":"");
     main.appendChild(nm);main.appendChild(sub);
     var btn=document.createElement("button");btn.className="btn";btn.textContent="Baixar target";
-    btn.addEventListener("click",function(){downloadDataUrl(sc.target.dataUrl||sc.target.url,targetFilename(sc));});
+    btn.addEventListener("click",function(){
+      resolveHostedUrl(sc.target.dataUrl||sc.target.url).then(function(resolved){
+        downloadDataUrl(resolved,targetFilename(sc));
+      }).catch(function(){showErr("Não consegui baixar a imagem desse target.");});
+    });
     row.appendChild(img);row.appendChild(main);row.appendChild(btn);
     box.appendChild(row);
   });
@@ -3494,13 +3627,15 @@ $("downloadSheetBtn").addEventListener("click",function(){
   if(!generatedLink)return;
   var withTarget=project.scenes.filter(function(sc){return sc.target&&(sc.target.dataUrl||sc.target.url);});
   var loads=withTarget.map(function(sc){
-    return new Promise(function(resolve){
-      var img=new Image();
-      if(!sc.target.dataUrl)img.crossOrigin="anonymous";
-      img.onload=function(){resolve({sc:sc,img:img});};
-      img.onerror=function(){resolve(null);};
-      img.src=sc.target.dataUrl||sc.target.url;
-    });
+    return resolveHostedUrl(sc.target.dataUrl||sc.target.url).then(function(resolved){
+      return new Promise(function(resolve){
+        var img=new Image();
+        if(!sc.target.dataUrl&&!/^blob:/i.test(resolved))img.crossOrigin="anonymous";
+        img.onload=function(){resolve({sc:sc,img:img});};
+        img.onerror=function(){resolve(null);};
+        img.src=resolved;
+      });
+    }).catch(function(){return null;});
   });
   Promise.all([Promise.all(loads),loadBrandLogo()]).then(function(res){
     var items=res[0].filter(Boolean),logo=res[1];
